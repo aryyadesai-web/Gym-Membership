@@ -1,0 +1,41 @@
+<%- include("partials/header") %>
+<%- include("partials/navbar") %>
+
+<main class="container py-4">
+  <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+
+  <div class="page-title">
+    <h1><%= title %></h1>
+  </div>
+
+  <form class="form-panel" action="<%= action %>" method="POST">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">First Name</label>
+        <input class="form-control" name="first_name" value="<%= trainer ? trainer.first_name : "" %>" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Middle Name</label>
+        <input class="form-control" name="middle_name" value="<%= trainer ? trainer.middle_name || "" : "" %>">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Last Name</label>
+        <input class="form-control" name="last_name" value="<%= trainer ? trainer.last_name : "" %>" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Phone No</label>
+        <input class="form-control" name="phone_no" value="<%= trainer ? trainer.phone_no : "" %>" required>
+      </div>
+      <div class="col-md-8">
+        <label class="form-label">Specialization</label>
+        <input class="form-control" name="specialization" value="<%= trainer ? trainer.specialization : "" %>" required>
+      </div>
+    </div>
+    <div class="mt-4">
+      <button class="btn btn-primary" type="submit">Save</button>
+      <a class="btn btn-secondary" href="/trainers">Cancel</a>
+    </div>
+  </form>
+</main>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,46 @@
+<%- include("partials/header") %>
+<%- include("partials/navbar") %>
+
+<main class="container py-4">
+  <% if (success) { %><div class="alert alert-success"><%= success %></div><% } %>
+  <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+
+  <div class="page-title d-flex justify-content-between align-items-center">
+    <h1>Memberships</h1>
+    <a class="btn btn-primary" href="/memberships/add">Add Membership</a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Member</th>
+          <th>Plan Date</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% memberships.forEach((membership) => { %>
+          <tr>
+            <td><%= membership.membership_id %></td>
+            <td><%= membership.first_name %> <%= membership.last_name %></td>
+            <td><%= membership.plan_date.toISOString().slice(0, 10) %></td>
+            <td><%= membership.start_date.toISOString().slice(0, 10) %></td>
+            <td><%= membership.end_date.toISOString().slice(0, 10) %></td>
+            <td>
+              <a class="btn btn-sm btn-outline-primary" href="/memberships/edit/<%= membership.membership_id %>">Edit</a>
+              <form class="d-inline" action="/memberships/delete/<%= membership.membership_id %>" method="POST">
+                <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<%- include("partials/footer") %>

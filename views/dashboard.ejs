@@ -1,0 +1,40 @@
+<%- include("partials/header") %>
+<%- include("partials/navbar") %>
+
+<main class="container py-4">
+  <% if (success) { %><div class="alert alert-success"><%= success %></div><% } %>
+  <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+
+  <div class="page-title">
+    <h1>Dashboard</h1>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-3">
+      <div class="stat-card">
+        <span>Total Members</span>
+        <strong><%= counts.members %></strong>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card">
+        <span>Total Trainers</span>
+        <strong><%= counts.trainers %></strong>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card">
+        <span>Total Memberships</span>
+        <strong><%= counts.memberships %></strong>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card">
+        <span>Total Payments</span>
+        <strong><%= counts.payments %></strong>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include("partials/footer") %>

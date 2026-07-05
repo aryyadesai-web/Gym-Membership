@@ -1,0 +1,44 @@
+<%- include("partials/header") %>
+<%- include("partials/navbar") %>
+
+<main class="container py-4">
+  <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+
+  <div class="page-title">
+    <h1><%= title %></h1>
+  </div>
+
+  <form class="form-panel" action="<%= action %>" method="POST">
+    <div class="row g-3">
+      <div class="col-md-3">
+        <label class="form-label">Amount</label>
+        <input class="form-control" type="number" step="0.01" min="0" name="amount" value="<%= payment ? payment.amount : "" %>" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Pay Date</label>
+        <input class="form-control" type="date" name="pay_date" value="<%= payment ? payment.pay_date.toISOString().slice(0, 10) : "" %>" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Pay Method</label>
+        <input class="form-control" name="pay_method" value="<%= payment ? payment.pay_method : "" %>" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Member</label>
+        <select class="form-select" name="member_id" required>
+          <option value="">Select member</option>
+          <% members.forEach((member) => { %>
+            <option value="<%= member.member_id %>" <%= payment && payment.member_id === member.member_id ? "selected" : "" %>>
+              <%= member.first_name %> <%= member.last_name %>
+            </option>
+          <% }) %>
+        </select>
+      </div>
+    </div>
+    <div class="mt-4">
+      <button class="btn btn-primary" type="submit">Save</button>
+      <a class="btn btn-secondary" href="/payments">Cancel</a>
+    </div>
+  </form>
+</main>
+
+<%- include("partials/footer") %>

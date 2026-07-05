@@ -1,0 +1,44 @@
+<%- include("partials/header") %>
+<%- include("partials/navbar") %>
+
+<main class="container py-4">
+  <% if (success) { %><div class="alert alert-success"><%= success %></div><% } %>
+  <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+
+  <div class="page-title d-flex justify-content-between align-items-center">
+    <h1>Trainers</h1>
+    <a class="btn btn-primary" href="/trainers/add">Add Trainer</a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Specialization</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% trainers.forEach((trainer) => { %>
+          <tr>
+            <td><%= trainer.trainer_id %></td>
+            <td><%= trainer.first_name %> <%= trainer.middle_name || "" %> <%= trainer.last_name %></td>
+            <td><%= trainer.phone_no %></td>
+            <td><%= trainer.specialization %></td>
+            <td>
+              <a class="btn btn-sm btn-outline-primary" href="/trainers/edit/<%= trainer.trainer_id %>">Edit</a>
+              <form class="d-inline" action="/trainers/delete/<%= trainer.trainer_id %>" method="POST">
+                <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<%- include("partials/footer") %>

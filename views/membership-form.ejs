@@ -1,0 +1,44 @@
+<%- include("partials/header") %>
+<%- include("partials/navbar") %>
+
+<main class="container py-4">
+  <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+
+  <div class="page-title">
+    <h1><%= title %></h1>
+  </div>
+
+  <form class="form-panel" action="<%= action %>" method="POST">
+    <div class="row g-3">
+      <div class="col-md-3">
+        <label class="form-label">Plan Date</label>
+        <input class="form-control" type="date" name="plan_date" value="<%= membership ? membership.plan_date.toISOString().slice(0, 10) : "" %>" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Start Date</label>
+        <input class="form-control" type="date" name="start_date" value="<%= membership ? membership.start_date.toISOString().slice(0, 10) : "" %>" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">End Date</label>
+        <input class="form-control" type="date" name="end_date" value="<%= membership ? membership.end_date.toISOString().slice(0, 10) : "" %>" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Member</label>
+        <select class="form-select" name="member_id" required>
+          <option value="">Select member</option>
+          <% members.forEach((member) => { %>
+            <option value="<%= member.member_id %>" <%= membership && membership.member_id === member.member_id ? "selected" : "" %>>
+              <%= member.first_name %> <%= member.last_name %>
+            </option>
+          <% }) %>
+        </select>
+      </div>
+    </div>
+    <div class="mt-4">
+      <button class="btn btn-primary" type="submit">Save</button>
+      <a class="btn btn-secondary" href="/memberships">Cancel</a>
+    </div>
+  </form>
+</main>
+
+<%- include("partials/footer") %>

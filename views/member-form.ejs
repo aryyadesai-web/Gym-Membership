@@ -1,0 +1,60 @@
+<%- include("partials/header") %>
+<%- include("partials/navbar") %>
+
+<main class="container py-4">
+  <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+
+  <div class="page-title">
+    <h1><%= title %></h1>
+  </div>
+
+  <form class="form-panel" action="<%= action %>" method="POST">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">First Name</label>
+        <input class="form-control" name="first_name" value="<%= member ? member.first_name : "" %>" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Middle Name</label>
+        <input class="form-control" name="middle_name" value="<%= member ? member.middle_name || "" : "" %>">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Last Name</label>
+        <input class="form-control" name="last_name" value="<%= member ? member.last_name : "" %>" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Phone No</label>
+        <input class="form-control" name="phone_no" value="<%= member ? member.phone_no : "" %>" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Street</label>
+        <input class="form-control" name="street" value="<%= member ? member.street : "" %>" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">City</label>
+        <input class="form-control" name="city" value="<%= member ? member.city : "" %>" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Pin Code</label>
+        <input class="form-control" name="pin_code" value="<%= member ? member.pin_code : "" %>" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Trainer</label>
+        <select class="form-select" name="trainer_id">
+          <option value="">Not assigned</option>
+          <% trainers.forEach((trainer) => { %>
+            <option value="<%= trainer.trainer_id %>" <%= member && member.trainer_id === trainer.trainer_id ? "selected" : "" %>>
+              <%= trainer.first_name %> <%= trainer.last_name %>
+            </option>
+          <% }) %>
+        </select>
+      </div>
+    </div>
+    <div class="mt-4">
+      <button class="btn btn-primary" type="submit">Save</button>
+      <a class="btn btn-secondary" href="/members">Cancel</a>
+    </div>
+  </form>
+</main>
+
+<%- include("partials/footer") %>
